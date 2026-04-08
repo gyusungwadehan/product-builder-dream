@@ -1,14 +1,66 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+  <title>오늘의 성경구절</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet" />
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Daily Verse</p>
+        <h1>오늘 마음에 머무를 말씀</h1>
+      </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="다크 모드 전환">
+        <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        <span class="theme-toggle__label">다크 모드</span>
+      </button>
+    </header>
+
+    <main class="hero-card">
+      <section class="hero-copy">
+        <span class="hero-badge">따뜻한 위로와 소망</span>
+        <h2>한국말로 오늘의 성경구절을 받으실래요?</h2>
+        <p>
+          버튼을 누르면 유명한 성경구절 중 한 구절이 랜덤으로 나타납니다.
+          하루를 시작하거나 잠시 마음을 가다듬고 싶을 때 가볍게 눌러보세요.
+        </p>
+        <button id="openVerseButton" class="primary-button" type="button">
+          한국말로 오늘의 성경구절을 받으실래요?
+        </button>
+      </section>
+
+      <aside class="preview-card" aria-hidden="true">
+        <p class="preview-card__label">오늘의 안내</p>
+        <p class="preview-card__text">
+          사랑, 위로, 소망, 평안에 대한 말씀을 준비했습니다.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <div id="verseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close-modal="true"></div>
+    <div class="modal__panel">
+      <button class="modal__close" id="closeModalButton" type="button" aria-label="팝업 닫기">×</button>
+      <p class="modal__eyebrow">오늘의 성경구절</p>
+      <h3 id="modalTitle">마음을 비추는 한 구절</h3>
+      <blockquote class="verse-card">
+        <p id="verseText" class="verse-card__text"></p>
+        <footer id="verseReference" class="verse-card__reference"></footer>
+      </blockquote>
+      <div class="modal__actions">
+        <button id="refreshVerseButton" class="secondary-button" type="button">다른 구절 보기</button>
+        <button id="confirmButton" class="primary-button" type="button">감사합니다</button>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="/main.js"></script>
 </body>
 </html>
